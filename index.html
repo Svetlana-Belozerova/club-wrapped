@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Клуб · Итоги года 2026 — Wrapped</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=PT+Sans:wght@400;700&family=Science+Gothic:wght@700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css?v=16" />
+  <link rel="stylesheet" href="styles/wrapped-card-3d.css?v=12" />
+</head>
+<body class="is-showcase-open">
+  <!-- ПОЛНОЭКРАННЫЙ РЕЖИМ WRAPPED 3D-КАРТОЧЕК -->
+  <div class="wrapped-backdrop is-open" id="wrappedShowcase" aria-hidden="false" role="dialog" aria-modal="true" aria-label="Итоги года Клуба 2026">
+    <!-- Canvas слои добавляются скриптом card-fx.js (.is-bg z:1, .is-fg z:25) -->
+
+    <!-- Верхняя панель -->
+    <header class="showcase-topbar">
+      <div class="showcase-topbar__left">
+        <div class="showcase-brand">
+          <div class="showcase-brand__row">
+            <img class="showcase-brand__logo" src="assets/cards/logo-dns-club.svg" alt="DNS КЛУБ" />
+            <span class="showcase-brand__year">2026</span>
+          </div>
+          <span class="showcase-brand__persona" id="showcasePersonaName"></span>
+        </div>
+      </div>
+
+      <div class="showcase-progress" id="showcaseProgress" aria-label="Прогресс"></div>
+
+      <div class="showcase-topbar__right">
+        <button class="icon-glass-btn award-sound-btn" id="soundToggleBtn" type="button" title="Звук" aria-label="Переключить звук">
+          <svg class="ico-sound-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zm2.5 0c0 3.04-1.72 5.67-4.25 6.96v-2.16A5.002 5.002 0 0 0 16 12c0-2.06-1.24-3.83-3.25-4.8V5.04C16.28 6.33 18 8.96 18 12z" fill="currentColor"/></svg>
+          <svg class="ico-sound-off" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-glass-btn" id="showcaseCloseBtn" type="button" title="Закрыть (Esc)" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Центральная 3D-сцена -->
+    <div class="wrapped-modal">
+      <button class="pixel-nav-btn is-prev" id="prevCardBtn" type="button" aria-label="Предыдущая карточка" title="Назад (←)">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="card-3d-stage" id="card3dStage">
+        <div class="card-motion-rig" id="cardMotionRig">
+          <div class="pixel-card is-showing-back" id="wrappedCard">
+            <!-- Лицевая сторона -->
+            <div class="pixel-card-front" id="cardFrontFace">
+              <div class="pixel-card-inner" id="cardInner">
+                <div class="card-bg-pattern" aria-hidden="true"></div>
+                <div class="card-glow-tl" aria-hidden="true"></div>
+                <div class="card-glow-br" aria-hidden="true"></div>
+
+                <!-- Контент карточки -->
+                <div class="card-content-slot" id="cardContentSlot"></div>
+
+                <!-- Слои голографии, призмы, глиттера, блика и ободка -->
+                <div class="card-holo-foil" aria-hidden="true"></div>
+                <div class="card-holo-prism" aria-hidden="true"></div>
+                <div class="card-holo-glitter" aria-hidden="true"></div>
+                <div class="card-specular-sheen" aria-hidden="true"></div>
+                <div class="card-rim-highlight" aria-hidden="true"></div>
+
+                <!-- Вспышка раскрытия -->
+                <div class="card-reveal-wash" id="cardRevealWash" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Рубашка карточки (используется и при появлении, и для интриги 16-й карточки) -->
+            <div class="pixel-card-back" id="cardBackFace">
+              <div class="card-back-inner" id="cardBackInner">
+                <div class="card-back-content" id="cardBackContent"></div>
+                <div class="card-holo-foil" aria-hidden="true"></div>
+                <div class="card-holo-prism" aria-hidden="true"></div>
+                <div class="card-holo-glitter" aria-hidden="true"></div>
+                <div class="card-specular-sheen" aria-hidden="true"></div>
+                <div class="card-rim-highlight" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="pixel-nav-btn is-next" id="nextCardBtn" type="button" aria-label="Следующая карточка" title="Далее (→)">
+        <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Нижняя панель -->
+    <footer class="showcase-bottombar">
+      <div class="showcase-actions">
+        <button class="pill-action-btn is-primary" id="downloadCardBtnBottom" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Скачать</span>
+        </button>
+        <button class="pill-action-btn is-glass" id="returnToClubBtn" type="button" hidden>
+          <span>Вернуться на Клуб</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Тост уведомлений -->
+    <div class="wrapped-toast" id="wrappedToast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Единственная внешняя зависимость из спецификации: GSAP 3.12.7 -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="js/card-sfx.js?v=7"></script>
+  <script src="js/card-fx.js?v=10"></script>
+  <script src="js/wrapped-data.js?v=6"></script>
+  <script src="js/card-export.js?v=6"></script>
+  <script src="js/app.js?v=13"></script>
+</body>
+</html>
